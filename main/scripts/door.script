@@ -1,0 +1,6 @@
+function on_message(self, message_id, message, sender)
+	if message_id == hash("openn") then
+		print("Door opened with score ", message.score)
+	end
+end
+

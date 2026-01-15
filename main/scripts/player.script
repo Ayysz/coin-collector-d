@@ -1,0 +1,191 @@
+local function sec1(self)
+
+	-- 1. health
+	self.helath = 100
+	-- 2. item_name
+	self.item_name = "pistol"
+	-- 3. jump_height
+	self.jump_height = 72.5	
+	-- 4. falling
+	self.falling = false
+	
+end
+
+function sec2(self)
+	-- CHALLANGE UPDATE OPERATORS
+	-- 1.substract 35 
+	self.helath = self.helath - 35
+	print("helath after substract ", self.helath)
+	-- 2. add 4
+	self.helath = self.helath + 4
+	print("helath after add ", self.helath)
+	-- 3. divide by 3
+	self.helath = self.helath / 4
+	print("helath after divide ", self.helath)
+	-- multiply by 5.5
+	self.helath = self.helath * 5.5
+	print("helath after multiply ", self.helath)
+end
+
+function sec3(self)
+
+	self.a = 5
+	self.b = 33
+
+	if self.a ~= 5 then
+		print("tidak sama dengan 5")
+	end
+	
+end
+
+function sec4(self)
+	-- CHALLANGE
+	-- define a health variable
+	-- set it to be IO
+	-- subtract 15
+	-- create an if statement
+	-- check if health is less or equal to O
+	-- if so, print "player has been defeated !
+
+	self.health = 10
+	self.health = self.health - 15
+
+	if self.health <= 0 then
+		print("Oh NOOO PLAYER DEFEATED")
+	end
+
+end
+
+function sec5(self)
+	-- 	create a function catted 'has won
+	-- 	parameters: self, score
+	-- 	check if score is greater than 100
+	-- 	if so, return true
+	-- 	if not, return false
+
+	local current_score = 105
+	local isWin = has_won(self, current_score)
+
+	if isWin then
+		print("HORRAY WIN")
+	else
+		print("sorry try again")
+	end
+end
+
+function has_won(self, score)
+	return score > 100
+end
+
+
+function sec6(self)
+	self.score = 50
+	msg.post("house_door#door", "openn", {score = self.score})
+end
+
+function sec7(self)
+	msg.post(".", "acquire_input_focus")
+	msg.post("@render:", "use_camera_projection")
+end
+
+function sec8(self)
+	sec7(self)
+	self.DEFAULT_Z_POS = 0
+	local pos = go.get_position()
+	local vec3 = vmath.vector3(20, 50, self.DEFAULT_Z_POS)
+	go.set_position(vec3)
+end
+
+function sec9(self, dt)
+	-- CHALLANGE
+	-- - increase the size of our object over time
+	-- ONLY if its scale is below 5
+	local scale_size = go.get_scale()
+
+	if scale_size.x < 5.0 then
+		print("UPDATE SCALE SIZE X")
+		local new_scale = scale_size + vmath.vector3(0.3, 0.3,0) * dt
+		go.set_scale(new_scale)
+	end
+	
+end
+
+local MOVE_SPEED = 100
+
+function init(self)
+	print("INIT BRO")
+	-- sec1(self)
+	-- sec2(self)
+	-- sec3(self)
+	-- sec4(self)
+	-- sec5(self)
+	-- sec6(self)
+	sec7(self)
+	-- sec8(self)
+
+	
+	self.velocity = vmath.vector3()
+	
+end
+
+function final(self)
+	-- print("FINAL SCORE HERE ", self.score)
+end
+
+function update(self, dt)
+	-- print("UPDATE TRUS")
+	-- self.score = self.score + 1
+	-- sec9(self, dt)
+end
+
+function late_update(self, dt)
+	-- print("LAST UPDATE SCORE ", self.score)
+	-- This function is called at the end of update cycle but before render
+	-- Learn more: https://defold.com/manuals/script/
+	-- Remove this function if not needed
+end
+
+function fixed_update(self, dt)
+	local pos = go.get_position()
+	pos = pos + self.velocity * MOVE_SPEED * dt
+	go.set_position(pos)
+
+	self.velocity = vmath.vector3()
+end
+
+function increase_scale()
+	local scale_size = go.get_scale()
+
+	if scale_size.x < 5.0 then
+		local new_scale = scale_size + vmath.vector3(0.3, 0.3,0)
+		go.set_scale(new_scale)
+		MOVE_SPEED = MOVE_SPEED - 7
+	end
+
+end
+
+function on_message(self, message_id, message, sender)
+	if message_id == hash("coin_collect") then
+		increase_scale()
+	end
+end
+
+function on_input(self, action_id, action)
+
+	if action_id == hash("move_up") then
+		self.velocity.y = 1
+	elseif action_id == hash("move_down") then
+		self.velocity.y = -1
+	end
+
+	
+	if action_id == hash("move_left") then
+		self.velocity.x = -1
+	elseif action_id == hash("move_right") then
+		self.velocity.x = 1
+	end
+
+	if action_id == hash("touch") and action.pressed  then
+		print("Mouse pressed")
+	end
+end
